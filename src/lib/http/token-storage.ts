@@ -1,6 +1,6 @@
 import { deleteCookie, getCookie, setCookie } from "cookies-next/client";
 
-export const SESSION_COOKIE = "lippaus_session";
+import { SESSION_COOKIE } from "./session-cookie";
 
 const MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
 
@@ -20,3 +20,5 @@ export function setToken(token: string): void {
 export function clearToken(): void {
   deleteCookie(SESSION_COOKIE, { path: "/" });
 }
+
+export { SESSION_COOKIE };
