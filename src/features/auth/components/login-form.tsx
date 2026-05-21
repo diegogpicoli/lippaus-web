@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LoaderCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
@@ -29,6 +30,7 @@ export function LoginForm() {
           <Input
             id="email"
             type="email"
+            placeholder="nome@lippaus.com.br"
             autoComplete="email"
             aria-invalid={!!errors.email}
             {...register("email")}
@@ -41,6 +43,7 @@ export function LoginForm() {
         >
           <PasswordInput
             id="password"
+            placeholder="Sua senha"
             autoComplete="current-password"
             aria-invalid={!!errors.password}
             {...register("password")}
@@ -53,7 +56,14 @@ export function LoginForm() {
           className="mt-2 w-full"
           disabled={isPending}
         >
-          {isPending ? "Entrando..." : "Entrar"}
+          {isPending ? (
+            <>
+              <LoaderCircle className="animate-spin" />
+              Entrando...
+            </>
+          ) : (
+            "Entrar"
+          )}
         </Button>
       </form>
 

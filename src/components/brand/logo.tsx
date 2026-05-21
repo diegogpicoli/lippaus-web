@@ -9,14 +9,23 @@ interface LogoProps {
 
 export function Logo({ className, white }: LogoProps) {
   return (
-    <Image
-      src="/logo.svg"
-      alt="Lippaus"
-      width={300}
-      height={92}
-      priority
-      unoptimized
-      className={cn("h-7 w-auto", white && "brightness-0 invert", className)}
-    />
+    <span
+      className={cn(
+        "inline-flex items-center gap-[0.4em] text-2xl leading-none font-extrabold tracking-tight",
+        white ? "text-white" : "text-foreground",
+        className,
+      )}
+    >
+      <Image
+        src="/logo-symbol.png"
+        alt=""
+        width={782}
+        height={910}
+        priority
+        unoptimized
+        className={cn("h-[1.1em] w-auto", white && "brightness-0 invert")}
+      />
+      Lippaus
+    </span>
   );
 }

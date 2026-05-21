@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, LoaderCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
@@ -30,12 +30,18 @@ export function RegisterForm() {
 
       <form onSubmit={onSubmit} className="flex flex-col gap-3.5" noValidate>
         <Field label="Nome" htmlFor="name" error={errors.name?.message}>
-          <Input id="name" autoComplete="name" {...register("name")} />
+          <Input
+            id="name"
+            placeholder="Seu nome"
+            autoComplete="name"
+            {...register("name")}
+          />
         </Field>
         <Field label="E-mail" htmlFor="email" error={errors.email?.message}>
           <Input
             id="email"
             type="email"
+            placeholder="nome@lippaus.com.br"
             autoComplete="email"
             aria-invalid={!!errors.email}
             {...register("email")}
@@ -49,6 +55,7 @@ export function RegisterForm() {
         >
           <PasswordInput
             id="password"
+            placeholder="Crie uma senha"
             autoComplete="new-password"
             aria-invalid={!!errors.password}
             {...register("password")}
@@ -61,6 +68,7 @@ export function RegisterForm() {
         >
           <PasswordInput
             id="confirmPassword"
+            placeholder="Repita a senha"
             autoComplete="new-password"
             aria-invalid={!!errors.confirmPassword}
             {...register("confirmPassword")}
@@ -73,7 +81,14 @@ export function RegisterForm() {
           className="mt-2 w-full"
           disabled={isPending}
         >
-          {isPending ? "Criando..." : "Criar conta"}
+          {isPending ? (
+            <>
+              <LoaderCircle className="animate-spin" />
+              Criando...
+            </>
+          ) : (
+            "Criar conta"
+          )}
         </Button>
       </form>
     </div>

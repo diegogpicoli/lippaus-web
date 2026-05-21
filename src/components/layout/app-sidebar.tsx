@@ -57,7 +57,7 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader className="border-b border-sidebar-border">
         <div className="px-2 py-1.5">
-          <Logo className="h-7 w-auto" />
+          <Logo className="text-xl" />
         </div>
       </SidebarHeader>
       <SidebarContent>
