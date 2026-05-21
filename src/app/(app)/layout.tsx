@@ -1,12 +1,17 @@
 import type { ReactNode } from "react";
 
-import { AppHeader } from "@/features/auth/components/app-header";
+import { AppSidebar } from "@/components/layout/app-sidebar";
+import { AppTopbar } from "@/components/layout/app-topbar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <AppHeader />
-      {children}
-    </div>
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset>
+        <AppTopbar />
+        <div className="flex flex-1 flex-col overflow-auto">{children}</div>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }
