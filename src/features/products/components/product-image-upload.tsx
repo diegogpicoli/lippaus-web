@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { ImageUp, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 
@@ -72,12 +73,16 @@ export function ProductImageUpload({
 
       {shownImage ? (
         <div className="flex items-center gap-4 rounded-lg border p-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={shownImage}
-            alt="Pré-visualização do produto"
-            className="size-20 shrink-0 rounded-md border object-cover"
-          />
+          <div className="relative size-20 shrink-0 overflow-hidden rounded-md border">
+            <Image
+              src={shownImage}
+              alt="Pré-visualização do produto"
+              fill
+              unoptimized
+              sizes="80px"
+              className="object-contain"
+            />
+          </div>
           <div className="flex min-w-0 flex-col gap-2">
             <p className="truncate text-sm text-muted-foreground">
               {value ? value.name : "Imagem atual"}

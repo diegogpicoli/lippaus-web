@@ -26,7 +26,7 @@ export function ProductThumb({
           fill
           unoptimized
           sizes="64px"
-          className="object-cover"
+          className="object-contain"
         />
       ) : (
         <Package className="size-1/3 text-muted-foreground/50" />

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 import { useProducts } from "../hooks/use-products";
 import { ProductFilters } from "./product-filters";
@@ -33,10 +34,14 @@ export function ProductCatalog() {
           <h1 className="text-2xl font-bold tracking-tight">
             Catálogo de Produtos
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {total}{" "}
-            {total === 1 ? "produto cadastrado" : "produtos cadastrados"}
-          </p>
+          {isLoading ? (
+            <Skeleton className="mt-1 h-4 w-36" />
+          ) : (
+            <p className="mt-1 text-sm text-muted-foreground">
+              {total}{" "}
+              {total === 1 ? "produto cadastrado" : "produtos cadastrados"}
+            </p>
+          )}
         </div>
         <Button nativeButton={false} render={<Link href="/produtos/novo" />}>
           <Plus />
